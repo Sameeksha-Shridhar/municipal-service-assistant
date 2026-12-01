@@ -1,0 +1,15 @@
+# Environment files may contain private credentials.
+.env
+.env.*
+!.env.example
+
+# Python-generated files and local virtual environments.
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Local database files.
+*.db
+*.sqlite
+*.sqlite3
