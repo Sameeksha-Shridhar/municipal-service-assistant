@@ -1,13 +1,10 @@
 services:
   - type: web
-    name: municipal-service-assistant-api
-    runtime: python
-    rootDir: backend
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    name: municipal-service-assistant
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /api/health
     envVars:
       - key: GROQ_API_KEY
-        sync: false
-      - key: FRONTEND_URL
         sync: false

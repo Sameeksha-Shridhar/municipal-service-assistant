@@ -1,0 +1,16 @@
+**/.env
+**/.env.*
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.sqlite
+**/*.sqlite3
+**/.venv/
+**/venv/
+**/env/
+**/__pycache__/
+**/*.py[cod]
+frontend/node_modules/
+frontend/dist/
+.git/
+**/.git/

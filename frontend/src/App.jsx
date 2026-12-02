@@ -2,6 +2,8 @@
 import { useState } from "react";
 import "./App.css";
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
+
 const services = [
   { icon: "💧", name: "Water Services", question: "How can I report a water supply problem?" },
   { icon: "🗑️", name: "Sanitation", question: "How can I report missed garbage collection?" },
@@ -77,7 +79,7 @@ function App() {
     setIsLoading(true);
 
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch(`${API_BASE_URL}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -139,7 +141,7 @@ function App() {
 
     try {
       const data = await requestComplaintData(
-        "/api/complaints",
+        `${API_BASE_URL}/api/complaints`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -184,7 +186,7 @@ function App() {
     setTrackedComplaint(null);
     try {
       const data = await requestComplaintData(
-        `/api/complaints/${encodeURIComponent(requestedId)}`,
+        `${API_BASE_URL}/api/complaints/${encodeURIComponent(requestedId)}`,
         undefined,
         "Unable to retrieve this complaint. Please try again.",
       );

@@ -14,7 +14,12 @@ from groq import APIConnectionError, APIStatusError, Groq
 # Resolve .env relative to this file so startup location does not affect config.
 load_dotenv(Path(__file__).with_name(".env"))
 
-app = Flask(__name__)
+FRONTEND_DIST_DIR = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+app = Flask(
+    __name__,
+    static_folder=str(FRONTEND_DIST_DIR),
+    static_url_path="",
+)
 
 frontend_url = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
 allowed_origins = ["http://localhost:5173"]
@@ -103,6 +108,23 @@ def _public_complaint(row):
 
 
 initialize_database()
+
+
+@app.get("/")
+def frontend_index():
+    return app.send_static_file("index.html")
+
+
+@app.errorhandler(404)
+def frontend_route_fallback(error):
+    if (
+        request.method not in {"GET", "HEAD"}
+        or request.path == "/api"
+        or request.path.startswith("/api/")
+        or Path(request.path).suffix
+    ):
+        return error
+    return app.send_static_file("index.html")
 
 
 def load_knowledge_base(location):
